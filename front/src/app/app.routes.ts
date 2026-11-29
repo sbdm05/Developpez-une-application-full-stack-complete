@@ -23,8 +23,7 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/register/register').then((m) => m.Register),
   },
 
-  // Pages connectées
- // Pages connectées : affichées dans MainLayout (header + navigation)
+  // Pages connectées : affichées dans MainLayout (header + navigation)
   {
     path: '',
     canActivate: [authGuard],
@@ -45,9 +44,19 @@ export const routes: Routes = [
         title: 'MDD - Profil',
         loadComponent: () => import('./pages/profile/profile').then((m) => m.Profile),
       },
+      // "posts/new" AVANT "posts/:id", sinon "new" serait pris pour un id
+      {
+        path: 'posts/new',
+        title: 'MDD - Nouvel article',
+        loadComponent: () => import('./pages/post-create/post-create').then((m) => m.PostCreate),
+      },
+      {
+        path: 'posts/:id',
+        title: 'MDD - Article',
+        loadComponent: () => import('./pages/post-detail/post-detail').then((m) => m.PostDetail),
+      },
     ],
   },
-
 
   // Toute URL inconnue renvoie à l'accueil
   { path: '**', redirectTo: '' },
