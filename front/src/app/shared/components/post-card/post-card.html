@@ -1,0 +1,10 @@
+<a class="post-card" [routerLink]="['/posts', post().id]">
+  <h2 class="post-card_title">{{ post().title }}</h2>
+
+  <p class="post-card_meta">
+    <time [attr.datetime]="post().createdAt">{{ post().createdAt | date: 'dd/MM/yyyy' }}</time>
+    <span>{{ post().authorUsername }}</span>
+  </p>
+
+  <p class="post-card_content">{{ post().content }}</p>
+</a>

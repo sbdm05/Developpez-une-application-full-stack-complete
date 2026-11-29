@@ -1,0 +1,48 @@
+:host {
+  display: block;
+}
+
+.post-card {
+  display: block;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 1rem 1.25rem;
+  border-radius: 8px;
+  background: var(--mat-sys-surface-container);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 0.15s;
+
+  &:hover {
+    background: var(--mat-sys-surface-container-high);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--mat-sys-primary);
+    outline-offset: 2px;
+  }
+}
+
+.post-card_title {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.post-card_meta {
+  display: flex;
+  gap: 3rem;
+  margin: 0 0 0.75rem;
+  font-size: 0.8125rem;
+}
+
+// Contenu coupé après 4 lignes, terminé par "…"
+.post-card_content {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

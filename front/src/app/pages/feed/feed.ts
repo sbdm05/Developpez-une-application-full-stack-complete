@@ -1,16 +1,15 @@
 import { Component, inject } from '@angular/core';
 import { PostService } from '../../core/services/post.service';
+import { PostCard } from '../../shared/components/post-card/post-card';
+import { toSignal } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-feed',
-  imports: [],
+  imports: [PostCard],
   templateUrl: './feed.html',
   styleUrl: './feed.scss',
 })
 export class Feed {
-  constructor() {
-    const postService = inject(PostService);
-    postService.getFeed('desc').subscribe((posts) => console.log('desc', posts));
-    postService.getFeed('asc').subscribe((posts) => console.log('asc', posts));
-  }
+  // Provisoire : liste chargée une fois, triée du plus récent au plus ancien
+  protected readonly posts = toSignal(inject(PostService).getFeed('desc'), { initialValue: [] });
 }
