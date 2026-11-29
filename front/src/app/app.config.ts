@@ -4,6 +4,11 @@ import { routes } from './app.routes';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { jwtInterceptor } from './core/interceptors/jwt.interceptor';
 import { MatIconRegistry } from '@angular/material/icon';
+import { registerLocaleData } from '@angular/common';
+import localeFr from '@angular/common/locales/fr';
+
+// Données de langue françaises (noms des mois, formats)
+registerLocaleData(localeFr);
 
 export const appConfig: ApplicationConfig = {
   providers: [
