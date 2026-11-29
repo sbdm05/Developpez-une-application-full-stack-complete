@@ -1,15 +1,16 @@
 import { Component, inject } from '@angular/core';
-import { AuthService } from '../../core/services/auth.service';
-import { Router } from '@angular/router';
-import { MatButton, MatButtonModule } from '@angular/material/button';
+import { PostService } from '../../core/services/post.service';
 
 @Component({
-  imports: [MatButtonModule],
   selector: 'app-feed',
-  styleUrl: './feed.scss',
+  imports: [],
   templateUrl: './feed.html',
+  styleUrl: './feed.scss',
 })
 export class Feed {
-
-
+  constructor() {
+    const postService = inject(PostService);
+    postService.getFeed('desc').subscribe((posts) => console.log('desc', posts));
+    postService.getFeed('asc').subscribe((posts) => console.log('asc', posts));
+  }
 }
