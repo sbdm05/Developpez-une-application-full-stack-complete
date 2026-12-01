@@ -1,0 +1,37 @@
+.topics {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem 2rem 2rem;
+}
+
+.topics_grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.topics_status {
+  display: flex;
+  justify-content: center;
+  padding: 3rem 0;
+}
+
+.topics_message {
+  margin: 0 0 1rem;
+  text-align: center;
+}
+
+.topics_error {
+  color: var(--mat-sys-error);
+}
+
+@media (max-width: 599px) {
+  .topics {
+    padding: 1rem;
+  }
+
+  .topics_grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}

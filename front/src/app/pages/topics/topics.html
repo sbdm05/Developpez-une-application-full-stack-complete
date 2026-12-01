@@ -1,5 +1,34 @@
-@for (topic of topics(); track topic.id) {
-  <app-topic-card [topic]="topic">
-    <button matButton="filled" type="button">Test</button>
-  </app-topic-card>
-}
+<section class="topics">
+  <h1 class="cdk-visually-hidden">Thèmes</h1>
+
+  @if (actionError()) {
+    <p class="topics_message topics_error" role="alert">{{ actionError() }}</p>
+  }
+
+  @if (loading()) {
+    <div class="topics_status">
+      <mat-spinner diameter="40" aria-label="Chargement des thèmes" />
+    </div>
+  } @else if (errorMessage()) {
+    <p class="topics_message topics_error" role="alert">{{ errorMessage() }}</p>
+  } @else {
+    <div class="topics_grid">
+      @for (topic of topics(); track topic.id) {
+        <app-topic-card [topic]="topic">
+          @if (topic.subscribed) {
+            <button matButton="filled" type="button" disabled>Déjà abonné</button>
+          } @else {
+            <button
+              matButton="filled"
+              type="button"
+              [disabled]="pendingId() === topic.id"
+              (click)="subscribeTo(topic)"
+            >
+              S'abonner
+            </button>
+          }
+        </app-topic-card>
+      }
+    </div>
+  }
+</section>
