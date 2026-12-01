@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { PostService } from '../../core/services/post.service';
+import { CommentService } from '../../core/services/comment.service';
+import { switchMap } from 'rxjs';
 
 @Component({
   imports: [],
@@ -6,4 +9,6 @@ import { Component } from '@angular/core';
   styleUrl: './post-detail.scss',
   templateUrl: './post-detail.html',
 })
-export class PostDetail {}
+export class PostDetail {
+
+}

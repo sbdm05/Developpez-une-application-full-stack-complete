@@ -13,6 +13,10 @@ export class PostService {
   getFeed(sort: SortOrder): Observable<Post[]> {
     return this.http.get<Post[]>(`${this.apiUrl}/feed`, { params: { sort } });
   }
+ /** Un article par son id (404 si inexistant). */
+  getById(id: number): Observable<Post> {
+    return this.http.get<Post>(`${this.apiUrl}/posts/${id}`);
+  }
 
    /** Crée un article ; le back renvoie 201 et l'article créé (avec son id). */
   create(request: CreatePostRequest): Observable<Post> {
