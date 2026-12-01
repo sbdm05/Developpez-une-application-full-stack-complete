@@ -1,5 +1,36 @@
-<h1>Fil d'actualité (provisoire)</h1>
+<section class="feed">
+  <h1 class="cdk-visually-hidden">Fil d'actualité</h1>
 
-@for (post of posts(); track post.id) {
-  <app-post-card [post]="post" />
-}
+  <div class="feed_toolbar">
+    <a matButton="filled" routerLink="/posts/new">Créer un article</a>
+
+    <button
+      type="button"
+      class="feed_sort"
+      (click)="toggleSort()"
+      [attr.aria-label]="sort() === 'desc' ? 'Trier par date : plus récents d’abord' : 'Trier par date : plus anciens d’abord'"
+    >
+      Trier par
+      <mat-icon>{{ sort() === 'desc' ? 'arrow_downward' : 'arrow_upward' }}</mat-icon>
+    </button>
+  </div>
+
+  @if (loading()) {
+    <div class="feed_status">
+      <mat-spinner diameter="40" aria-label="Chargement des articles" />
+    </div>
+  } @else if (errorMessage()) {
+    <p class="feed_message feed_error" role="alert">{{ errorMessage() }}</p>
+  } @else if (posts().length === 0) {
+    <p class="feed_message">
+      Aucun article pour le moment.
+      <a routerLink="/topics">Abonnez-vous à des thèmes</a> pour remplir votre fil.
+    </p>
+  } @else {
+    <div class="feed_grid">
+      @for (post of posts(); track post.id) {
+        <app-post-card [post]="post" />
+      }
+    </div>
+  }
+</section>

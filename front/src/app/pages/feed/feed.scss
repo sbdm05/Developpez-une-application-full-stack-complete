@@ -1,0 +1,72 @@
+.feed {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem 2rem 2rem;
+}
+
+.feed_toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.feed_sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border: none;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+  cursor: pointer;
+}
+
+.feed_grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.feed_status {
+  display: flex;
+  justify-content: center;
+  padding: 3rem 0;
+}
+
+.feed_message {
+  padding: 3rem 0;
+  text-align: center;
+  color: var(--mat-sys-on-surface-variant);
+
+  a {
+    color: var(--mat-sys-primary);
+  }
+}
+
+.feed_error {
+  color: var(--mat-sys-error);
+}
+
+// Mobile : bouton centré, tri en dessous à droite, une seule colonne
+@media (max-width: 599px) {
+  .feed {
+    padding: 1rem;
+  }
+
+  .feed_toolbar {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .feed_sort {
+    align-self: flex-end;
+  }
+
+  .feed_grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
