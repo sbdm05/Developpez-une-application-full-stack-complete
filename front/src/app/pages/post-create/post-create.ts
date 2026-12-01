@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { PostService } from '../../core/services/post.service';
 
 @Component({
   imports: [],
@@ -6,4 +7,6 @@ import { Component } from '@angular/core';
   styleUrl: './post-create.scss',
   templateUrl: './post-create.html',
 })
-export class PostCreate {}
+export class PostCreate {
+  // ici testé avec /posts/new
+}
