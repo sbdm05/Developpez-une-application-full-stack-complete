@@ -1,4 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { UserService } from '../../core/services/user.service';
+import { switchMap } from 'rxjs';
 
 @Component({
   imports: [],
@@ -6,4 +8,5 @@ import { Component } from '@angular/core';
   styleUrl: './profile.scss',
   templateUrl: './profile.html',
 })
-export class Profile {}
+export class Profile {
+}
