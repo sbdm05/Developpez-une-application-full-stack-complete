@@ -1,0 +1,49 @@
+.post-create {
+  position: relative;
+  padding: 1.5rem 2rem 2rem;
+}
+
+// Flèche en haut à gauche, à la hauteur du titre
+.post-create_back {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+}
+
+.post-create_title {
+  margin: 0.5rem 0 2rem;
+  text-align: center;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.post-create_form {
+  display: flex;
+  flex-direction: column;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.post-create_error {
+  margin: 0 0 1rem;
+  text-align: center;
+  color: var(--mat-sys-error);
+}
+
+.post-create_submit {
+  align-self: center;
+  min-width: 140px;
+  margin-top: 0.5rem;
+}
+
+// Mobile : titre sous la flèche, aligné à gauche ; formulaire pleine largeur
+@media (max-width: 599px) {
+  .post-create {
+    padding: 3.5rem 1rem 1.5rem;
+  }
+
+  .post-create_title {
+    margin-top: 0;
+    text-align: left;
+  }
+}

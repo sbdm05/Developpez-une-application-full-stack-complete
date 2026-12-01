@@ -1,1 +1,56 @@
-<p>post-create works!</p>
+<section class="post-create">
+  <app-back-button link="/feed" class="post-create_back" />
+  <h1 class="post-create_title">Créer un nouvel article</h1>
+
+  @if (topicsError()) {
+    <p class="post-create_error" role="alert">Impossible de charger les thèmes. Veuillez réessayer.</p>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="submit()" class="post-create_form" novalidate>
+    <mat-form-field appearance="outline">
+      <mat-label>Sélectionner un thème</mat-label>
+      <mat-select formControlName="topicId">
+        @for (topic of topics(); track topic.id) {
+          <mat-option [value]="topic.id">{{ topic.name }}</mat-option>
+        }
+      </mat-select>
+      @if (form.controls.topicId.hasError('required')) {
+        <mat-error>Le thème est obligatoire</mat-error>
+      } @else if (form.controls.topicId.hasError('server')) {
+        <mat-error>{{ form.controls.topicId.getError('server') }}</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Titre de l'article</mat-label>
+      <input matInput formControlName="title" />
+      @if (form.controls.title.hasError('required')) {
+        <mat-error>Le titre est obligatoire</mat-error>
+      } @else if (form.controls.title.hasError('maxlength')) {
+        <mat-error>Le titre ne doit pas dépasser 255 caractères</mat-error>
+      } @else if (form.controls.title.hasError('server')) {
+        <mat-error>{{ form.controls.title.getError('server') }}</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Contenu de l'article</mat-label>
+      <textarea matInput formControlName="content" rows="10"></textarea>
+      @if (form.controls.content.hasError('required')) {
+        <mat-error>Le contenu est obligatoire</mat-error>
+      } @else if (form.controls.content.hasError('maxlength')) {
+        <mat-error>Le contenu ne doit pas dépasser 10 000 caractères</mat-error>
+      } @else if (form.controls.content.hasError('server')) {
+        <mat-error>{{ form.controls.content.getError('server') }}</mat-error>
+      }
+    </mat-form-field>
+
+    @if (errorMessage()) {
+      <p class="post-create_error" role="alert">{{ errorMessage() }}</p>
+    }
+
+    <button matButton="filled" type="submit" class="post-create_submit" [disabled]="submitting()">
+      Créer
+    </button>
+  </form>
+</section>
