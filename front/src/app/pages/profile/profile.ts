@@ -2,25 +2,38 @@ import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { HttpErrorResponse } from '@angular/common/http';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { UserService } from '../../core/services/user.service';
+import { TopicService } from '../../core/services/topic.service';
 import { UpdateProfileRequest } from '../../core/models/profile.model';
+import { Topic } from '../../core/models/topic.model';
 import { ApiError } from '../../core/models/api-error.model';
 import { PASSWORD_MESSAGE, PASSWORD_PATTERN } from '../../core/validators/password-policy';
+import { TopicCard } from '../../shared/components/topic-card/topic-card';
 
 @Component({
   selector: 'app-profile',
-  imports: [ReactiveFormsModule, MatButtonModule, MatFormFieldModule, MatInputModule, MatProgressSpinnerModule],
+  imports: [
+    ReactiveFormsModule,
+    RouterLink,
+    MatButtonModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatProgressSpinnerModule,
+    TopicCard,
+  ],
   templateUrl: './profile.html',
   styleUrl: './profile.scss',
 })
 export class Profile {
   private readonly fb = inject(NonNullableFormBuilder);
   private readonly userService = inject(UserService);
+  private readonly topicService = inject(TopicService);
   private readonly snackBar = inject(MatSnackBar);
   private readonly destroyRef = inject(DestroyRef);
 
@@ -33,6 +46,11 @@ export class Profile {
   // Enregistrement
   protected readonly saving = signal(false);
   protected readonly saveError = signal<string | null>(null);
+
+  // Abonnements
+  protected readonly subscriptions = signal<Topic[]>([]);
+  protected readonly unsubscribingId = signal<number | null>(null);
+  protected readonly unsubscribeError = signal<string | null>(null);
 
   // Mêmes règles que UpdateProfileRequest côté back ; mot de passe facultatif
   protected readonly form = this.fb.group({
@@ -65,12 +83,33 @@ export class Profile {
         next: (profile) => {
           // Formulaire remis à l'état enregistré, mot de passe vidé
           this.form.reset({ username: profile.username, email: profile.email, password: '' });
+          this.subscriptions.set(profile.subscriptions);
           this.saving.set(false);
           this.snackBar.open('Profil mis à jour', 'OK', { duration: 3000 });
         },
         error: (error: HttpErrorResponse) => {
           this.saving.set(false);
           this.handleSaveError(error);
+        },
+      });
+  }
+
+  protected unsubscribe(topic: Topic): void {
+    this.unsubscribingId.set(topic.id);
+    this.unsubscribeError.set(null);
+
+    this.topicService
+      .unsubscribeFromTopic(topic.id)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: () => {
+          // Retrait local de la carte, sans recharger le profil
+          this.subscriptions.update((list) => list.filter((t) => t.id !== topic.id));
+          this.unsubscribingId.set(null);
+        },
+        error: () => {
+          this.unsubscribeError.set(`Le désabonnement du thème « ${topic.name} » a échoué. Veuillez réessayer.`);
+          this.unsubscribingId.set(null);
         },
       });
   }
@@ -83,6 +122,7 @@ export class Profile {
         next: (profile) => {
           // Pré-remplissage : nom et e-mail ; le mot de passe reste vide
           this.form.patchValue({ username: profile.username, email: profile.email });
+          this.subscriptions.set(profile.subscriptions);
           this.loading.set(false);
         },
         error: () => {
