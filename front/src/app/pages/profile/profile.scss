@@ -24,6 +24,35 @@
   margin-top: 0.5rem;
 }
 
+.profile_separator {
+  margin: 2rem 0 1.5rem;
+  border: none;
+  border-top: 1px solid #000;
+}
+
+.profile_subtitle {
+  margin: 0 0 1.5rem;
+  text-align: center;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+// Abonnements : 2 colonnes en desktop
+.profile_grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.profile_empty {
+  text-align: center;
+  color: var(--mat-sys-on-surface-variant);
+
+  a {
+    color: var(--mat-sys-primary);
+  }
+}
+
 .profile_status {
   display: flex;
   justify-content: center;
@@ -36,6 +65,7 @@
   color: var(--mat-sys-error);
 }
 
+// Mobile : formulaire et abonnements en pleine largeur, une colonne
 @media (max-width: 599px) {
   .profile {
     padding: 1rem;
@@ -43,5 +73,10 @@
 
   .profile_form {
     max-width: none;
+  }
+
+  .profile_grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
   }
 }
