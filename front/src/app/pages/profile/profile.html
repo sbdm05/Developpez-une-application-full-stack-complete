@@ -54,5 +54,36 @@
         Sauvegarder
       </button>
     </form>
+
+    <hr class="profile_separator" />
+
+    <!-- Abonnements -->
+    <h2 class="profile_subtitle">Abonnements</h2>
+
+    @if (unsubscribeError()) {
+      <p class="profile_error" role="alert">{{ unsubscribeError() }}</p>
+    }
+
+    @if (subscriptions().length === 0) {
+      <p class="profile_empty">
+        Vous n'êtes abonné à aucun thème.
+        <a routerLink="/topics">Découvrir les thèmes</a>
+      </p>
+    } @else {
+      <div class="profile_grid">
+        @for (topic of subscriptions(); track topic.id) {
+          <app-topic-card [topic]="topic">
+            <button
+              matButton="filled"
+              type="button"
+              [disabled]="unsubscribingId() === topic.id"
+              (click)="unsubscribe(topic)"
+            >
+              Se désabonner
+            </button>
+          </app-topic-card>
+        }
+      </div>
+    }
   }
 </section>
