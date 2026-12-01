@@ -1,0 +1,47 @@
+.profile {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1.5rem 2rem 2rem;
+}
+
+.profile_title {
+  margin: 0 0 1.5rem;
+  text-align: center;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.profile_form {
+  display: flex;
+  flex-direction: column;
+  max-width: 320px;
+  margin: 0 auto;
+}
+
+.profile_submit {
+  align-self: center;
+  min-width: 140px;
+  margin-top: 0.5rem;
+}
+
+.profile_status {
+  display: flex;
+  justify-content: center;
+  padding: 3rem 0;
+}
+
+.profile_error {
+  margin: 0 0 1rem;
+  text-align: center;
+  color: var(--mat-sys-error);
+}
+
+@media (max-width: 599px) {
+  .profile {
+    padding: 1rem;
+  }
+
+  .profile_form {
+    max-width: none;
+  }
+}
