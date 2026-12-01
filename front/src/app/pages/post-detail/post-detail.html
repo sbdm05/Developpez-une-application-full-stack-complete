@@ -1,1 +1,23 @@
-<p>Article n° {{ id() }}</p>
+<section class="post-detail">
+  @if (loading()) {
+    <div class="post-detail_status">
+      <mat-spinner diameter="40" aria-label="Chargement de l'article" />
+    </div>
+  } @else if (errorMessage()) {
+    <app-back-button link="/feed" />
+    <p class="post-detail_error" role="alert">{{ errorMessage() }}</p>
+  } @else if (post(); as post) {
+    <div class="post-detail_header">
+      <app-back-button link="/feed" />
+      <h1 class="post-detail_title">{{ post.title }}</h1>
+    </div>
+
+    <p class="post-detail_meta">
+      <time [attr.datetime]="post.createdAt">{{ post.createdAt | date: 'dd/MM/yyyy' }}</time>
+      <span>{{ post.authorUsername }}</span>
+      <span>{{ post.topicName }}</span>
+    </p>
+
+    <p class="post-detail_content">{{ post.content }}</p>
+  }
+</section>
