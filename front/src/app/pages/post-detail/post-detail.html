@@ -19,5 +19,53 @@
     </p>
 
     <p class="post-detail_content">{{ post.content }}</p>
+
+    <hr class="post-detail_separator" />
+
+    <!-- Commentaires -->
+    <h2 class="post-detail_subtitle">Commentaires</h2>
+
+    @if (commentsError()) {
+      <p class="post-detail_error" role="alert">{{ commentsError() }}</p>
+    } @else {
+      <ul class="comments">
+        @for (comment of comments(); track comment.id) {
+          <li class="comment">
+            <span class="comment_author">{{ comment.authorUsername }}</span>
+            <p class="comment_content">{{ comment.content }}</p>
+          </li>
+        } @empty {
+          <li class="comments_empty">Aucun commentaire pour le moment.</li>
+        }
+      </ul>
+    }
+
+    <form [formGroup]="commentForm" (ngSubmit)="submitComment()" class="comment-form" novalidate>
+      <mat-form-field appearance="outline" class="comment-form_field" subscriptSizing="dynamic">
+        <mat-label>Écrivez ici votre commentaire</mat-label>
+        <textarea matInput formControlName="content" rows="3"></textarea>
+        @if (commentForm.controls.content.hasError('required')) {
+          <mat-error>Le commentaire ne peut pas être vide</mat-error>
+        } @else if (commentForm.controls.content.hasError('maxlength')) {
+          <mat-error>Le commentaire ne doit pas dépasser 2 000 caractères</mat-error>
+        } @else if (commentForm.controls.content.hasError('server')) {
+          <mat-error>{{ commentForm.controls.content.getError('server') }}</mat-error>
+        }
+      </mat-form-field>
+
+      <button
+        matIconButton
+        type="submit"
+        class="comment-form_send"
+        aria-label="Envoyer le commentaire"
+        [disabled]="sending()"
+      >
+        <mat-icon>send</mat-icon>
+      </button>
+    </form>
+
+    @if (sendError()) {
+      <p class="post-detail_error" role="alert">{{ sendError() }}</p>
+    }
   }
 </section>

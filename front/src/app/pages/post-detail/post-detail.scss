@@ -1,59 +1,60 @@
-.post-detail {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 1.5rem 2rem 2rem;
+.post-detail_separator {
+  margin: 2rem 0 1.5rem;
+  border: none;
+  border-top: 1px solid #000;
 }
 
-// Flèche + titre sur la même ligne
-.post-detail_header {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-bottom: 0.75rem;
-}
-
-.post-detail_title {
-  margin: 0;
-  font-size: 1.25rem;
+.post-detail_subtitle {
+  margin: 0 0 1rem;
+  font-size: 1rem;
   font-weight: 600;
 }
 
-// Date, auteur, thème : alignés sous le titre (décalés de la largeur de la flèche)
-.post-detail_meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 3rem;
-  margin: 0 0 1.25rem;
-  padding-left: 3.5rem;
+// Liste des commentaires
+.comments {
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+// Un commentaire : nom à gauche, bulle grise à droite
+.comment {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  gap: 1rem;
+  align-items: start;
+  margin-bottom: 1rem;
+}
+
+.comment_author {
+  padding-top: 0.75rem;
+  text-align: right;
   font-size: 0.875rem;
 }
 
-// Contenu complet ; les retours à la ligne saisis par l'auteur sont conservés
-.post-detail_content {
+.comment_content {
   margin: 0;
-  padding-left: 3.5rem;
-  line-height: 1.6;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background: var(--mat-sys-surface-container);
   white-space: pre-line;
 }
 
-.post-detail_status {
+.comments_empty {
+  color: var(--mat-sys-on-surface-variant);
+}
+
+// Zone de saisie + icône d'envoi
+.comment-form {
   display: flex;
-  justify-content: center;
-  padding: 3rem 0;
+  align-items: center;
+  gap: 0.5rem;
 }
 
-.post-detail_error {
-  text-align: center;
-  color: var(--mat-sys-error);
+.comment-form_field {
+  flex: 1;
 }
 
-@media (max-width: 599px) {
-  .post-detail {
-    padding: 1rem;
-  }
-
-  .post-detail_meta,
-  .post-detail_content {
-    padding-left: 0;
-  }
+.comment-form_send {
+  color: var(--mat-sys-primary);
 }
