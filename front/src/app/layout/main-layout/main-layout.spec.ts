@@ -23,7 +23,8 @@ describe('MainLayout', () => {
     await TestBed.configureTestingModule({
       imports: [MainLayout],
       providers: [
-        provideRouter([]),
+        // Route "attrape-tout" : les clics sur les liens peuvent naviguer sans erreur
+        provideRouter([{ path: '**', children: [] }]),
         provideHttpClient(),
         provideHttpClientTesting(),
         { provide: BreakpointObserver, useValue: { observe: () => breakpoint$ } },
