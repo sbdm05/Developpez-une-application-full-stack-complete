@@ -1,9 +1,5 @@
 import { Component, Inject, inject, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { MatButtonModule } from '@angular/material/button';
-import { HttpClient } from '@angular/common/http';
-import { environment } from '../environments/environment';
-import { AuthService } from './core/services/auth.service';
 
 @Component({
   imports: [RouterOutlet],

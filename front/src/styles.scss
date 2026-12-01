@@ -12,6 +12,9 @@ html {
     typography: Roboto,
     density: 0,
   ));
+
+  // Violet exact des maquettes (au lieu de la nuance #634eaf calculée par Material)
+  --mat-sys-primary: #7763c5;
 }
 
 html, body { height: 100%; }
