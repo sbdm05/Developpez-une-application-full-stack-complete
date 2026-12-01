@@ -77,7 +77,8 @@
           "builder": "@angular/build:unit-test",
            "options": {
             "coverageInclude": ["src/app/**/*.ts"],
-            "coverageExclude": ["src/app/**/*.spec.ts", "src/app/core/models/**"]
+            "coverageExclude": ["src/app/**/*.spec.ts", "src/app/core/models/**"],
+            "coverageThresholds": { "statements": 70, "branches": 70, "functions": 70, "lines": 70 }
           }
         }
       }
