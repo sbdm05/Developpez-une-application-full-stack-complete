@@ -45,7 +45,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
 
                 // ici on stocke user dans contexte 
-
                 SecurityContextHolder.getContext().setAuthentication(authentication);
             } catch (JwtException | IllegalArgumentException | UsernameNotFoundException e) {
                 // Token invalide, expiré, ou utilisateur supprimé : la requête reste non authentifiée.
