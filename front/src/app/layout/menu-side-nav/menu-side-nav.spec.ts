@@ -1,6 +1,11 @@
+import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { MenuSideNav } from './menu-side-nav';
+
+// Composant vide servant de cible aux liens : la navigation aboutit au lieu d'échouer
+@Component({ template: '' })
+class PageVide {}
 
 describe('MenuSideNav', () => {
   let fixture: ComponentFixture<MenuSideNav>;
@@ -8,7 +13,13 @@ describe('MenuSideNav', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [MenuSideNav],
-      providers: [provideRouter([])],
+      providers: [
+        provideRouter([
+          { path: 'feed', component: PageVide },
+          { path: 'topics', component: PageVide },
+          { path: 'profile', component: PageVide },
+        ]),
+      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(MenuSideNav);
@@ -37,15 +48,17 @@ describe('MenuSideNav', () => {
     expect(logoutSpy).toHaveBeenCalledOnce();
   });
 
-  it('prévient le parent quand on clique sur un lien', () => {
+  it('prévient le parent quand on clique sur un lien, et navigue vers sa page', async () => {
     // Arrange
     const navigateSpy = vi.fn();
     fixture.componentInstance.navigate.subscribe(navigateSpy);
 
     // Act
     fixture.nativeElement.querySelector('.side-menu_link').click();
+    await fixture.whenStable(); // attend la fin de la navigation avant la fin du test
 
     // Assert
     expect(navigateSpy).toHaveBeenCalledOnce();
+    expect(TestBed.inject(Router).url).toBe('/feed');
   });
 });
