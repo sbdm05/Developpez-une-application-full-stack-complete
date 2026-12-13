@@ -49,12 +49,25 @@ public class AuthServiceImpl implements AuthService {
 
     @Override
     public AuthResponse login(LoginRequest request) {
+        String identifier = normalizeIdentifier(request.identifier());
+
         // Vérifie identifiant + mot de passe ; lève BadCredentialsException (-> 401) si incorrect
         Authentication authentication = authenticationManager.authenticate(
-                new UsernamePasswordAuthenticationToken(request.identifier().trim(), request.password())
+                new UsernamePasswordAuthenticationToken(identifier, request.password())
         );
 
         UserPrincipal principal = (UserPrincipal) authentication.getPrincipal();
         return new AuthResponse(jwtService.generateToken(principal.id()));
+    }
+
+    /**
+     * Un e-mail est enregistré en minuscules à l'inscription : on le met donc aussi en minuscules
+     * à la connexion, sinon la recherche dépend de la collation de la base (MySQL l'ignore, H2 non).
+     * Un nom d'utilisateur garde sa casse d'origine.
+     * collation = règle de tri et de comparaison des chaines de caractères 
+     */
+    private String normalizeIdentifier(String identifier) {
+        String trimmed = identifier.trim();
+        return trimmed.contains("@") ? trimmed.toLowerCase() : trimmed;
     }
 }
